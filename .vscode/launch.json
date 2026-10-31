@@ -1,0 +1,31 @@
+{
+    "version" : "0.2.0",
+    "configurations": [
+        {
+            "name": "Launch GDB Ubuntu WSL",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceRoot}/build/fake_IMU_Demo",
+            "args": [],
+            "stopAtEntry": true,
+            "cwd": "${workspaceRoot}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "preLaunchTask": "${defaultBuildTask}"
+        },
+        {
+            "name": "Launch lldb",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceRoot}/build/fake_IMU_Demo",
+            "args": [],
+            "stopAtEntry": true,
+            "cwd": "${workspaceRoot}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "lldb",
+            "preLaunchTask": "${defaultBuildTask}"
+        },
+    ]
+}
