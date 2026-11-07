@@ -4,16 +4,22 @@
 
 #include <stdint.h>
 
+typedef enum 
+{
+    NORMAL,
+    DEGRADED,
+    SAFE,
+}Task_status_t;
+
 typedef struct 
 {
     float  angle ;
     float  rate ; 
     float  timestamp ; 
-    float  flag ; 
-    float  sequence_number ; 
+    Task_status_t  state ; 
+    uint32_t  sequence_number ; 
 
 }IMU_sample;
-
 
 typedef enum 
 {
@@ -22,11 +28,6 @@ typedef enum
     I2C_STATUS_ERROR
 
 }I2C_status_t;
-
-
-
-
-
 
 
 

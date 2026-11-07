@@ -28,15 +28,8 @@ void vApplicationGetIdleTaskMemory( StaticTask_t ** ppxIdleTaskTCBBuffer, StackT
 
 int main(void){
 
-    console_init();
-    I2C_status_t status  ; 
-    IMU_sample pr  ; 
-    
-    for (uint32_t i = 0 ; i < 601 ; i++)
-    {
-        status  = IMU_read( i , &pr);
-        console_print("I2c status is : %s ,  the angle  is  : %0.2f , the rate is : %0.2f \n" , I2C_StatusToString(status) , pr.angle , pr.rate);
-    }
+    //console_init();
+    main_imu();
 
     return 0 ;
 }

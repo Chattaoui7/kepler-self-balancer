@@ -19,22 +19,21 @@
 
 #include "console.h"
 
-#define TWO_PI   6.28318530718f
-
-#define PERIOD  0.005f
-
-#define SCALE   (1.0f / 8388607.5f)
-
+#define TWO_PI                          6.28318530718f
+#define PERIOD                          0.005f
+#define SCALE                           (1.0f / 8388607.5f)
 #define mainQUEUE_IMU_TASK_PRIORITY     ( tskIDLE_PRIORITY + 3)
-
-#define mainQUEUE_TASK_PERIOD_MS     pdMS_TO_TICKS( 5 ) // 5 ms 
+#define mainQUEUE_TASK_PERIOD_MS        pdMS_TO_TICKS( 5 ) // 5 ms 
+#define ANGLE_LIMIT                     0.3f 
+#define FIALURE_LIMIT                   3 
+#define GOOD_LIMIT                      10
 
 static void prvQueueIMUTask(void * vparameter );
-
 I2C_status_t IMU_read(uint32_t cycle , IMU_sample *pra) ;
-
 static uint32_t noise_hash( uint32_t seed , uint32_t input );
 const char *I2C_StatusToString(I2C_status_t status);
+const char *Task_StatusToString(Task_status_t status);
+static void  init_sample(IMU_sample *pra);
 
 typedef struct
 {
@@ -65,9 +64,9 @@ void main_imu(void)
     vTaskStartScheduler();
 }
 
+/*
 static void prvQueueIMUTask( void * vparameter)
 {
-/*
 TickType_t  xNextWakeTime ; 
 const TickType_t xBlockTime = mainQUEUE_TASK_PERIOD_MS;  
 
@@ -97,30 +96,138 @@ console_print("the min  : %llu , the max : %llu , the avrg : %llu \n" ,
             
 vTaskDelete(NULL);
 
+}
 */
+
+static void prvQueueIMUTask( void *vparameter){
+
+    TickType_t xNextWakeTime ;
+    const TickType_t xBlockTime = mainQUEUE_TASK_PERIOD_MS ; 
+
+    bool valid = true  ; 
+
+    uint16_t bad_streak = 0  ; 
+    uint16_t good_streak = 0 ;
+
+    IMU_sample last_good_sample , pr , raw; 
+
+    init_sample(&last_good_sample);
+    init_sample(&pr);
+    init_sample(&raw);
+
+    I2C_status_t status  ; 
+    Task_status_t state = NORMAL ; 
+
+    xNextWakeTime = xTaskGetTickCount(); 
+    for (size_t cycle = 0 ; cycle < 601 ; cycle++)
+    {
+        status  = IMU_read( cycle , &raw); // Read the IMU 
+        pr.sequence_number ++;
+
+        if(status == I2C_STATUS_ERROR || status == I2C_STATUS_TIMEOUT ){
+            
+            // if the read failds ? the angl and rate are already null 
+            bad_streak++;
+            good_streak=0 ;
+
+            if(bad_streak >= FIALURE_LIMIT || state == SAFE )
+            {
+                /* SAFE MODE */
+                valid = false ;
+                state = SAFE;
+                pr.angle = 0 ;
+                pr.rate = 0 ;
+                printf("I2c status is : %s ,  the angle  is  : %0.2f , the rate is : %0.2f , task state is : %s , good_streak : %d , bad_streak : %d \n" , 
+                    I2C_StatusToString(status) , raw.angle , 
+                    raw.rate , Task_StatusToString(state) , good_streak , bad_streak );
+                fflush(stdout);
+            }
+            else 
+            {
+                valid = true ;
+                state = DEGRADED ; 
+                pr.angle = last_good_sample.angle ;
+                pr.rate = last_good_sample.rate ;
+                printf("I2c status is : %s ,  the angle  is  : %0.2f , the rate is : %0.2f , task state is : %s , good_streak : %d , bad_streak : %d \n" , 
+                    I2C_StatusToString(status) , pr.angle , 
+                    pr.rate , Task_StatusToString(state) , good_streak , bad_streak );
+                fflush(stdout);
+            }
+        }
+        else
+        {
+            // read "OK"
+            if ( fabsf(raw.angle) <= ANGLE_LIMIT )
+            {
+                good_streak++;
+                bad_streak=0;
+                if (state == SAFE && good_streak < GOOD_LIMIT)
+                {
+                    /* SAFE MODE */
+                    valid = false ;
+                    state = SAFE; 
+                    pr.angle = 0 ;
+                    pr.rate = 0 ; 
+                    printf("I2c status is : %s ,  the angle  is  : %0.2f , the rate is : %0.2f , task state is : %s , good_streak : %d , bad_streak : %d \n" , 
+                        I2C_StatusToString(status) , raw.angle , 
+                        raw.rate , Task_StatusToString(state) , good_streak , bad_streak );
+                    fflush(stdout);
+                }
+                else
+                {
+                    valid = true ;
+                    state = NORMAL ;
+                    last_good_sample.angle = raw.angle ; 
+                    last_good_sample.rate  = raw.rate ;
+                    last_good_sample.sequence_number = pr.sequence_number ;
+                    pr.angle = raw.angle ; 
+                    pr.rate = raw.rate ;  
+                    printf("I2c status is : %s ,  the angle  is  : %0.2f , the rate is : %0.2f , task state is : %s , good_streak : %d , bad_streak : %d \n" , 
+                        I2C_StatusToString(status) , raw.angle , 
+                        raw.rate , Task_StatusToString(state) , good_streak , bad_streak );
+                    fflush(stdout);
+                }
+            }
+            else
+            {   
+                /* SAFE MODE */
+                good_streak = 0 ; 
+                bad_streak = 0 ;
+                valid = false ; 
+                state = SAFE;
+                pr.angle = 0 ;
+                pr.rate = 0 ;
+                printf("I2c status is : %s ,  the angle  is  : %0.2f , the rate is : %0.2f , task state is : %s , good_streak : %d , bad_streak : %d \n" , 
+                    I2C_StatusToString(status) , raw.angle , 
+                    raw.rate , Task_StatusToString(state) , good_streak , bad_streak );
+                fflush(stdout);
+            }
+        }
+        pr.state = state ;
+        pr.timestamp = ( unsigned long )xNextWakeTime ; 
+        vTaskDelayUntil(&xNextWakeTime, xBlockTime);
+    }
+    vTaskDelete(NULL);
 }
 
 I2C_status_t IMU_read(uint32_t cycle , IMU_sample *pra) 
 {
 /*Fake MUI read , it return read status  from the IMU and fill in the data output */
-/*
 
 for (size_t i = 0 ; i < sizeof(fault_array)/sizeof(fault_array[0]); i++)
 {
     if (fault_array[i].start_cycle <= cycle && cycle < fault_array[i].start_cycle + fault_array[i].length) 
     {
         pra->angle = 0 ;
-        pra->rate = 0 ; 
+        pra->rate = 0 ;
         return fault_array[i].status ; 
     }
 }
 
-*/
-
     float time_s = cycle * PERIOD ;
 
-    pra->angle          = 0.5f * sinf(TWO_PI * 0.5f * time_s) + 0.02f * (((float)(noise_hash(12345u , cycle * 2u) >> 8) * SCALE) - 1.0f);
-    pra->rate           = 0.5f * TWO_PI * 0.5f * cosf(TWO_PI * 0.5f * time_s) + 0.02f * (((float)(noise_hash(12345u , cycle * 2u + 1 ) >> 8) * SCALE) - 1.0f);
+    pra->angle          = 0.2f * sinf(TWO_PI * 0.2f * time_s) + 0.02f * (((float)(noise_hash(12345u , cycle * 2u) >> 8) * SCALE) - 1.0f);
+    pra->rate           = 0.2f * TWO_PI * 0.2f * cosf(TWO_PI * 0.5f * time_s) + 0.02f * (((float)(noise_hash(12345u , cycle * 2u + 1 ) >> 8) * SCALE) - 1.0f);
     return I2C_STATUS_OK ; 
 }
 
@@ -146,4 +253,24 @@ const char *I2C_StatusToString(I2C_status_t status)
         case I2C_STATUS_ERROR:   return "ERROR";
         default:                 return "UNKNOWN";
     }
+}
+
+const char *Task_StatusToString(Task_status_t status)
+{
+    switch (status)
+    {
+        case NORMAL:        return "NORMAL";
+        case DEGRADED:      return "DEGRADED";
+        case SAFE:          return "SAFE";
+        default:            return "UNKNOWN";
+    }
+}
+
+static void  init_sample(IMU_sample *pra){
+
+    pra->angle = 0;
+    pra->rate  = 0 ; 
+    pra->sequence_number = 0 ; 
+    pra->timestamp = 0 ; 
+    pra->state = NORMAL ; 
 }
