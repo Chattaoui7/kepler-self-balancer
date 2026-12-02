@@ -1,5 +1,5 @@
 build/../FreeRTOS-Kernel/timers.o: ../FreeRTOS-Kernel/timers.c \
- ../FreeRTOS-Kernel/include/FreeRTOS.h FreeRTOSConfig.h \
+ ../FreeRTOS-Kernel/include/FreeRTOS.h Inc/FreeRTOSConfig.h \
  ../FreeRTOS-Kernel/include/projdefs.h \
  ../FreeRTOS-Kernel/include/portable.h \
  ../FreeRTOS-Kernel/include/deprecated_definitions.h \

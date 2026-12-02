@@ -28,7 +28,6 @@ void vApplicationGetIdleTaskMemory( StaticTask_t ** ppxIdleTaskTCBBuffer, StackT
 
 int main(void){
 
-    //console_init();
     main_imu();
 
     return 0 ;

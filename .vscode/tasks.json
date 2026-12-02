@@ -2,7 +2,7 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "Build fake IMU demo",
+            "label": "Build demo v.1",
             "type" : "shell",
             "command" : "make clean && make ",
             "problemMatcher": "$gcc",
