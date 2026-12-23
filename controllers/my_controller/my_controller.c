@@ -10,6 +10,7 @@
  * You may need to add include files like <webots/distance_sensor.h> or
  * <webots/motor.h>, etc.
  */
+#include <stdio.h>
 #include "common.h"
 
 /*
@@ -19,6 +20,7 @@
  */
 int main(int argc, char **argv) {
   /* necessary to initialize webots stuff */
+  fprintf(stderr, "[DEBUG] main reached\n");
   app_start_tasks();
 
   return 0;
