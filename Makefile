@@ -4,7 +4,7 @@ BIN				:= kernel_firmware
 BUILD_DIR		:= ./build
 BUILD_DIR_ABS	:= $(abspath $(BUILD_DIR))
 
-KERNEL_DIR		:= ../FreeRTOS-Kernel
+KERNEL_DIR		:= ./FreeRTOS-Kernel
 INCLUDE_FILES	:= ./Inc
 SOURCE_FILES 	:= $(wildcard src/*.c)
 
@@ -12,7 +12,6 @@ INCLUDE_DIRS 	:= -I${INCLUDE_FILES}
 INCLUDE_DIRS	+= -I${KERNEL_DIR}/include
 INCLUDE_DIRS	+= -I${KERNEL_DIR}/portable/ThirdParty/GCC/Posix
 INCLUDE_DIRS	+= -I${KERNEL_DIR}/portable/ThirdParty/GCC/Posix/utils
-
 
 SOURCE_FILES          += ${KERNEL_DIR}/portable/MemMang/heap_3.c
 
@@ -48,6 +47,6 @@ run:
 	$(BUILD_DIR)/$(BIN) > test_task.txt
 
 clean:
-	-rm -rf $(BUILD_DIR) && clear
+	-rm -rf $(BUILD_DIR) && clear 
 
 GPROF_OPTIONS := --directory-path=$(INCLUDE_DIRS)

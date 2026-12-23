@@ -1,27 +1,50 @@
-[ prvQueuePWMTask INFO ] => ON :
-[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : -0.01 , the rate is : 0.24 , xSequence_number is : 1 , xtimestamp : 1 
-[ prvQueuePWMTask INFO ] => ON :
-[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : 0.04 , the rate is : 0.26 , xSequence_number is : 21 , xtimestamp : 101 
-[ prvQueuePWMTask INFO ] => ON :
-[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : 0.04 , the rate is : 0.20 , xSequence_number is : 41 , xtimestamp : 201 
-[ prvQueuePWMTask INFO ] => ON :
-[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : 0.07 , the rate is : 0.15 , xSequence_number is : 61 , xtimestamp : 301 
-[ prvQueuePWMTask INFO ] => ON :
-[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : 0.09 , the rate is : 0.06 , xSequence_number is : 81 , xtimestamp : 401 
-[ prvQueuePWMTask INFO ] => ON :
-[ prvQueueTelemetryTask INFO ] => age is : 1 ,  the angle  is  : 0.12 , the rate is : 0.01 , xSequence_number is : 101 , xtimestamp : 501 
-[ prvQueuePWMTask INFO ] => ON :
-[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : 0.15 , the rate is : -0.07 , xSequence_number is : 121 , xtimestamp : 601 
-[ prvQueuePWMTask INFO ] => ON :
-[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : 0.17 , the rate is : -0.15 , xSequence_number is : 141 , xtimestamp : 701 
-[ prvQueuePWMTask INFO ] => ON :
-[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : 0.16 , the rate is : -0.19 , xSequence_number is : 161 , xtimestamp : 801 
-[ prvQueuePWMTask INFO ] => ON :
-[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : 0.16 , the rate is : -0.26 , xSequence_number is : 181 , xtimestamp : 901 
-[ prvQueuePWMTask INFO ] => ON :
-[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : 0.18 , the rate is : -0.26 , xSequence_number is : 200 , xtimestamp : 996 
-[ prvQueuePWMTask INFO ] => ON :
-[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : 0.18 , the rate is : -0.26 , xSequence_number is : 200 , xtimestamp : 996 
-[ prvQueuePWMTask INFO ] => ON :
-[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : 0.18 , the rate is : -0.26 , xSequence_number is : 200 , xtimestamp : 996 
-[ prvQueuePWMTask INFO ] => OFF:
+[ prvQueuePWMTask INFO ] => ON 
+[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : -0.01 , the rate is : 0.24 , xSequence_number is : 1 , xtimestamp : 0 
+--------------------------------------------------------------------------------
+[ prvQueuePWMTask INFO ] => ON 
+[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : 0.04 , the rate is : 0.26 , xSequence_number is : 21 , xtimestamp : 100 
+--------------------------------------------------------------------------------
+[ prvQueuePWMTask INFO ] => ON 
+[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : 0.04 , the rate is : 0.20 , xSequence_number is : 41 , xtimestamp : 200 
+--------------------------------------------------------------------------------
+[ prvQueuePWMTask INFO ] => ON 
+[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : 0.07 , the rate is : 0.15 , xSequence_number is : 61 , xtimestamp : 300 
+--------------------------------------------------------------------------------
+[ prvQueuePWMTask INFO ] => ON 
+[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : 0.09 , the rate is : 0.06 , xSequence_number is : 81 , xtimestamp : 400 
+--------------------------------------------------------------------------------
+[ prvQueuePWMTask INFO ] => ON 
+[ prvQueueTelemetryTask INFO ] => age is : 1 ,  the angle  is  : 0.12 , the rate is : 0.01 , xSequence_number is : 101 , xtimestamp : 500 
+--------------------------------------------------------------------------------
+[ prvQueuePWMTask INFO ] => ON 
+[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : 0.15 , the rate is : -0.07 , xSequence_number is : 121 , xtimestamp : 600 
+--------------------------------------------------------------------------------
+[ prvQueuePWMTask INFO ] => ON 
+[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : 0.17 , the rate is : -0.15 , xSequence_number is : 141 , xtimestamp : 700 
+--------------------------------------------------------------------------------
+[ prvQueuePWMTask INFO ] => ON 
+[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : 0.16 , the rate is : -0.19 , xSequence_number is : 161 , xtimestamp : 800 
+--------------------------------------------------------------------------------
+[ prvQueuePWMTask INFO ] => ON 
+[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : 0.16 , the rate is : -0.26 , xSequence_number is : 181 , xtimestamp : 900 
+--------------------------------------------------------------------------------
+[ prvQueuePWMTask INFO ] => ON 
+[ prvQueueTelemetryTask INFO ] => age is : 1 ,  the angle  is  : 0.18 , the rate is : -0.26 , xSequence_number is : 201 , xtimestamp : 1000 
+--------------------------------------------------------------------------------
+[ prvQueuePWMTask INFO ] => ON 
+[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : 0.19 , the rate is : -0.23 , xSequence_number is : 221 , xtimestamp : 1100 
+--------------------------------------------------------------------------------
+[ prvQueuePWMTask INFO ] => ON 
+[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : 0.21 , the rate is : -0.19 , xSequence_number is : 241 , xtimestamp : 1200 
+--------------------------------------------------------------------------------
+[ prvQueuePWMTask INFO ] => ON 
+[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : 0.19 , the rate is : -0.16 , xSequence_number is : 250 , xtimestamp : 1245 
+--------------------------------------------------------------------------------
+[ prvQueuePWMTask INFO ] => ON 
+[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : 0.19 , the rate is : -0.16 , xSequence_number is : 250 , xtimestamp : 1245 
+--------------------------------------------------------------------------------
+[ prvQueuePWMTask INFO ] => ON 
+[ prvQueueTelemetryTask INFO ] => age is : 0 ,  the angle  is  : 0.19 , the rate is : -0.16 , xSequence_number is : 250 , xtimestamp : 1245 
+--------------------------------------------------------------------------------
+[ prvQueueWatchdogTask INFO ] => miss_count : 3 
+[ prvQueuePWMTask INFO ] => OFF 

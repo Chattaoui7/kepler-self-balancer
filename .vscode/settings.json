@@ -25,5 +25,6 @@
     "[Quiet Light]": {
         "editor.background": "#E8D5B0"
     }
-}
+},
+"cmake.sourceDirectory": "/home/abdal/kepler-self-balancer/FreeRTOS-Kernel"
 }

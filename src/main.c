@@ -9,14 +9,10 @@
 #include <string.h>
 #include <errno.h>
 #include <sys/select.h>
-
-#include "sample.h"
-#include "imu.h"
-
 #include "FreeRTOS.h"
 #include "task.h"
 
-#include "console.h"
+#include "common.h"
 
 void vApplicationMallocFailedHook( void );
 void vApplicationIdleHook( void );
@@ -28,7 +24,7 @@ void vApplicationGetIdleTaskMemory( StaticTask_t ** ppxIdleTaskTCBBuffer, StackT
 
 int main(void){
 
-    main_imu();
+    app_start_tasks();
 
     return 0 ;
 }
